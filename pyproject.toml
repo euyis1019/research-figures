@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "research-figures"
+version = "0.7.0"
+description = "Publication-grade research figure toolkit (figkit v0.7) with 2x3 classic/modern themes, dual-engine QA, unified CLI/data adapters, and atomic chart + schematic templates."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "matplotlib>=3.8",
+    "numpy>=1.24",
+]
+
+[project.optional-dependencies]
+qa = [
+    "PyMuPDF>=1.23",
+    "Pillow>=10.0",
+]
+
+[project.scripts]
+figkit = "figkit.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["figkit*"]
