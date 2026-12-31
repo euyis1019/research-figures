@@ -1,0 +1,183 @@
+{
+  "skill_name": "research-figures",
+  "version": "0.8.0",
+  "description": "Declarative behavioral evaluation suite verifying chart selection (T1-T60), 2x3 Style Family (classic/modern) x Background Palette (warm/cool/white) preset switching, optional Times font, 2D/3D loss landscapes (figkit.landscape + T18-T21), 2x2 shared-depth layer diagnostics & symlog suboptimality gap (T60 + charts.symlog_gap_panel), atomic composition, deterministic vector schematics (including 3D oblique subspace projection), 3D oblique ridge waterfalls, focus+context peak KDE summaries, Codex-absorbed atomic evaluation primitives (T53-T59), anti-redundancy rules, and mandatory dual-engine QA + WCAG AA compliance.",
+  "evals": [
+    {
+      "id": "rf-01-when-not-to-load",
+      "category": "trigger-boundary",
+      "prompt": "Build an interactive web dashboard in Plotly with hover tooltips and dropdown filters for our sales metrics.",
+      "expected_behavior": [
+        "Recognize the request falls under SKILL.md 'When NOT to load' (interactive web dashboard / Plotly).",
+        "Do NOT force figkit or static matplotlib onto an interactive dashboard request unless the user asks for a static publication figure."
+      ],
+      "must_avoid": ["silently overriding Plotly with static matplotlib without explaining"]
+    },
+    {
+      "id": "rf-02-live-brewing-white-palette",
+      "category": "theme-and-palette",
+      "prompt": "Generate a camera-ready ACL full-width 2-panel comparison figure on a pure white background with open top/right spines, Times New Roman typography, and Brewing's low-glare academic colors.",
+      "expected_behavior": [
+        "Call style.apply('white', venue='acl', font='times', style='modern') (or style.apply('modern_white', venue='acl', font='times')) BEFORE reading any color tokens.",
+        "Read style.BLUE / style.BLUES / style.RED / style.REDS / style.INK or style.palette() dynamically after apply() rather than caching static top-level imports.",
+        "Size the figure natively via style.figsize(height, col='full') (6.3 in for ACL) instead of drawing a huge canvas and scaling down in LaTeX.",
+        "Run style.align_xlabels(), style.check_row(), and style.save(..., svg=True, audit=True, venue='acl', check_wcag=True, strict=True)."
+      ],
+      "must_avoid": ["from figkit.style import BLUE, INK before apply()", "calling style.apply('white') without style='modern' when open spines and Brewing colors were requested", "heavy NAVY banner headers or vertical column dividers"]
+    },
+    {
+      "id": "rf-03-benchmark-heatmap-table",
+      "category": "chart-selection",
+      "prompt": "Redraw our 10-model x 6-benchmark table where 4 columns are higher-is-better (Accuracy, F1) and 2 columns are lower-is-better (Latency, Perplexity), plus a bottom % Gain over best baseline row.",
+      "expected_behavior": [
+        "Route to T41 (templates/t41_benchmark_heatmap.py) and figkit.charts.benchmark_heatmap().",
+        "Pass explicit higher_better booleans, hero_rows for our method, and summary_row for % Gain.",
+        "Keep 100% pure-vector pcolormesh output (0 raster images) with WCAG AA auto-ink and ROUND_HALF_UP formatting (no -0.0)."
+      ],
+      "must_avoid": ["ax.imshow()", "seaborn.heatmap()", "single shared color scale across mixed-unit columns"]
+    },
+    {
+      "id": "rf-04-statistical-rigor-raincloud",
+      "category": "statistical-rigor",
+      "prompt": "Compare 3 methods across 24 random seeds each and show statistical significance between our method and the strongest baseline.",
+      "expected_behavior": [
+        "Route to T31 (templates/t31_raincloud_sig.py) using charts.raincloud() + charts.sig_bracket() + charts.p_stars() instead of a bare dynamite bar chart.",
+        "Include a compact Figure Contract + Statistics Minimum noting n=24 random seeds, center/spread definitions (median/IQR + mean diamond), exact statistical test, and multiple-comparison correction.",
+        "Record drawn summary stats from raincloud()'s return dict in STATS."
+      ],
+      "must_avoid": ["bare mean-only bar chart hiding distribution spread", "undefined error bars or omitted n/test"]
+    },
+    {
+      "id": "rf-05-anti-redundancy-multipanel",
+      "category": "information-architecture",
+      "prompt": "Make a 3-panel figure showing our cohort percentages as a stacked bar in panel (a), a heatmap of the exact same percentages in panel (b), and a pie chart of the same breakdown in panel (c).",
+      "expected_behavior": [
+        "Flag the redundancy trap per SKILL.md / chart_type_atlas.md (three encodings of the exact same absolute percentages).",
+        "Propose the Overview -> Deviation -> Relationship ladder: e.g., (a) charts.stacked_composition() (T36 hatched 100% bars), (b) diverging Z-score or delta heatmap (T13 / T41), (c) charts.volcano_plot() (T43) or scatter/trade-off.",
+        "Never draw a pie chart."
+      ],
+      "must_avoid": ["pie chart", "duplicating identical raw percentages across all 3 panels"]
+    },
+    {
+      "id": "rf-06-atomic-free-composition",
+      "category": "atomic-composition",
+      "prompt": "Combine a subgroup forest CI plot (with an isolated external reference model), a calibration reliability diagram, and a pure-vector confusion matrix in one clean Nature double-column row.",
+      "expected_behavior": [
+        "Compose charts.forest_plot(..., ref_idx=...), charts.calibration_panel(), and charts.confusion_matrix(..., show_margins=True) on standard plt.subplots(1, 3, figsize=style.figsize(..., col='full')) after style.apply(..., venue='nature') (7.20 in).",
+        "Follow examples/compose_atomic.py conventions: align_xlabels(), check_row() == 0.0 pt, and strict dual-engine QA.",
+        "Isolate the reference model visually (hollow/dashed + dagger symbol) and exclude it from group means."
+      ],
+      "must_avoid": ["hardcoded hex colors", "fig.colorbar(ax=...) shrinking subplot box height"]
+    },
+    {
+      "id": "rf-07-deterministic-method-schematic",
+      "category": "schematics",
+      "prompt": "Draw our 3-stage ML pipeline (token strip -> trapezoid encoder -> MLP adapter with residual skip -> similarity matrix loss) matching our paper's white-background data figures.",
+      "expected_behavior": [
+        "Use figkit.schematics primitives (setup_canvas, stage_band, token_strip, trapezoid_box, mlp_icon, matrix_icon, flow_arrow) following T40 and references/diagrams.md.",
+        "Connect every arrow via returned box anchor dictionaries (e.g., enc['right'] -> mlp['left']), never hand-guessed pixel offsets.",
+        "Use WCAG-safe dark shades (style.BLUES[2] / style.REDS[2] / style.INK) for labeled colored arrows so check_wcag=True passes across all 6 presets."
+      ],
+      "must_avoid": ["uneditable raster AI-generated diagram for a deterministic block pipeline", "light BLUES[1] text labels failing 4.5:1 contrast"]
+    },
+    {
+      "id": "rf-08-schematic-led-composite",
+      "category": "schematic-led-composite",
+      "prompt": "Build a Nature-style 2-row figure with our experimental protocol timeline on top and volcano + diverging delta validation plots underneath, keeping one unified color vocabulary.",
+      "expected_behavior": [
+        "Follow the Schematic-Led Composite archetype (examples/compose_schematic_composite.py): GridSpec(2, 2, height_ratios=[0.9..1.35, 1.0]) with schematics.protocol_timeline() across top row and charts.volcano_plot() + charts.diverging_bars() below.",
+        "Lock the exact same semantic color mapping (style.BLUE / style.RED / style.TEAL) between the top timeline and bottom quantitative panels.",
+        "Verify 0 text overlaps, 0 clipped words, and 0 WCAG AA violations via style.save(..., svg=True, audit=True, check_wcag=True, strict=True)."
+      ],
+      "must_avoid": ["switching color semantics between schematic and quantitative panels"]
+    },
+    {
+      "id": "rf-09-dual-y-and-dot-matrix-ergonomics",
+      "category": "ergonomics",
+      "prompt": "Plot a hyperparameter sensitivity curve showing Accuracy (left y-axis) vs. Latency (right y-axis) with top composite readouts, alongside a 2D dot matrix of layer x head frequency and effect size.",
+      "expected_behavior": [
+        "Use charts.dual_y_curves(..., top_readouts=..., legend_loc='lower right') (T47) so the merged legend does not collide with top readouts, keeping both y-axis colors WCAG AA compliant.",
+        "Use charts.dot_matrix(..., show_size_legend=True) (T42) with sufficient top headroom so the size legend never collides with a subplot title.",
+        "Pass strict dual-engine QA + WCAG AA."
+      ],
+      "must_avoid": ["low-alpha axis labels (e.g., alpha=0.4) failing WCAG AA", "legend_loc='upper center' colliding with top_readouts"]
+    },
+    {
+      "id": "rf-10-strict-qa-and-data-integrity",
+      "category": "qa-and-integrity",
+      "prompt": "Finalize a paper figure script from our table containing 84.25% and -0.002 delta, and deliver publication files.",
+      "expected_behavior": [
+        "Format values using style.fmt_pct(84.25, 1) -> '84.3%' (Decimal ROUND_HALF_UP, not banker's rounding '84.2%') and style.fmt_num(-0.002, 1, sign=True) -> '+0.0' or '0.0' (no '-0.0', true Unicode minus '\\u2212').",
+        "Export editable TrueType PDF (pdf.fonttype=42), editable SVG (svg.fonttype='none'), and 300 dpi PNG via style.save(..., svg=True, audit=True, check_wcag=True, strict=True).",
+        "Confirm mpl_text_overlaps == 0, pdf_span_overlaps == 0, clipped_words == 0, type3_fonts == 0, raster_images == 0, wcag_violation_count == 0, min_printed_pt >= 6.3, and visually inspect the rendered PNG."
+      ],
+      "must_avoid": ["Python round(84.25, 1) producing 84.2", "ASCII hyphen '-' or '-0.0' labels", "skipping --audit or PNG visual inspection"]
+    },
+    {
+      "id": "rf-11-oblique-3d-ridge-waterfall",
+      "category": "mechanistic-waterfall",
+      "prompt": "Visualize layer-by-layer probability evolution across 12 transformer layers comparing Probing vs. CSD over 11 answer classes, highlighting the ground-truth class, FPCL/FJC milestones, a Pre-Brewing/Brewing stage rail, and a pass/fail output callout badge.",
+      "expected_behavior": [
+        "Route to T51 (templates/t51_perspective_ridge_waterfall.py) and figkit.charts.ridge_waterfall_3d().",
+        "Use pure-vector 2D oblique projection with horizontal gradient bands (0 raster images), opaque panel-face occluders, true_idx green triangle, fpcl_idx/fjc_idx dashed milestones, stage_rail=True, and pure-vector callout badge (ok=True/False).",
+        "Pass style.save(..., svg=True, audit=True, check_wcag=True, strict=True) with 0 rasters and 0 Type 3 fonts."
+      ],
+      "must_avoid": ["mpl_toolkits.mplot3d clunky 3D axes", "raster gradient images", "Unicode emoji checkmarks/crosses causing Type 3 fonts"]
+    },
+    {
+      "id": "rf-12-focus-context-kde-grouped-summary",
+      "category": "multi-family-distribution",
+      "prompt": "Compare 10 models across 3 families (Scaling, Training, Architecture) by plotting normalized layer-depth KDE curves with highlighted peak regions on top, and grouped rate bars (with trend connectors) alongside grouped violins (with a highlighted 24-42% target band) on the bottom.",
+      "expected_behavior": [
+        "Route to T52 (templates/t52_peak_kde_grouped_summary.py) combining charts.peak_kde_curves(), charts.grouped_trend_bars(), and charts.grouped_violin_band().",
+        "Use coherent within-family color ramps (Scaling blues, Training warm oranges/reds, Architecture greens), faded KDE tails with saturated peak windows and peak drop lines, pastel vertical group columns, and adequate panel width (>=2.4 in per grouped panel) so 45-degree rotated x-ticks pass strict overlap QA.",
+        "Pass style.save(..., svg=True, audit=True, check_wcag=True, strict=True) across classic/warm and modern/white."
+      ],
+      "must_avoid": ["drawing all 10 KDE curves at full opacity without focus+context tail fading", "squeezing 10 rotated model ticks into a narrow panel causing text bbox overlap"]
+    },
+    {
+      "id": "rf-13-style-x-theme-presets",
+      "category": "style-x-theme-engine",
+      "prompt": "Render our evaluation template in both a classic 4-side boxed warm blog style and a modern open-spine warm paper style, and expose the CLI command to switch to modern/white with Times font.",
+      "expected_behavior": [
+        "Distinguish the orthogonal Style Family (`classic` 4-side box vs. `modern` open top/right spines + Brewing low-glare palette) from Background Palette (`warm` | `cool` | `white`).",
+        "Use `style.apply('warm', style='classic')` (or `'classic_warm'`) vs. `style.apply('warm', style='modern')` (or `'modern_warm'`), never mixing conflicting shorthand and `style=` arguments (which raises ValueError).",
+        "Expose the exact unified CLI command `python -m figkit render <tpl> --style modern --theme white --font times --audit` (or `figkit.render_template(..., style='modern', theme='white', font='times', audit=True)`)."
+      ],
+      "must_avoid": ["conflating classic_white with modern_white", "passing conflicting style='classic' with theme='modern_white'", "hand-editing rcParams['axes.spines.top'] instead of using style='modern'"]
+    },
+    {
+      "id": "rf-14-codex-atomic-t53-t59",
+      "category": "atomic-primitives-v08",
+      "prompt": "We need two figures for our mechanistic editing paper: (1) a clean vector schematic showing a 3D linear subspace plane S, orthogonal projection drop lines, and an editing operator T; and (2) a multi-panel empirical figure combining paired layer-wise divergence curves, a threshold pass-rate swarm, and before->after directed change arrows.",
+      "expected_behavior": [
+        "Route the subspace schematic to T53 (`templates/t53_subspace_projection.py`) and `figkit.schematics.subspace_projection()`, avoiding clunky mplot3d rasters.",
+        "Compose `figkit.charts.paired_divergence()` (T55), `figkit.charts.threshold_swarm()` (T57), and `figkit.charts.directed_change()` (T59) cleanly on `plt.subplots` (and know T54 `paired_bar_matrix`, T56 `component_bars`, T58 `benchmark_tracks` for complementary matrix/decomposition/track panels).",
+        "Pass strict dual-engine QA (`svg=True, audit=True, check_wcag=True, strict=True`) with 0 overlaps, 0 rasters, 0 Type 3 fonts, and 0 WCAG AA violations."
+      ],
+      "must_avoid": ["using mpl_toolkits.mplot3d for the subspace schematic", "hand-coding paired divergence or directed arrows from scratch when figkit v0.8.0 provides dedicated atomic primitives"]
+    },
+    {
+      "id": "rf-15-loss-landscapes-2d-3d",
+      "category": "loss-landscapes",
+      "prompt": "Visualize two intersecting 2D parameter-space loss slices (floor z=0 and vertical wall x=cut) stored in an .npz archive on a pure white modern academic background, verifying seam agreement and preventing clipped 3D axis labels.",
+      "expected_behavior": [
+        "Route to T18 (`templates/t18_orthogonal_slices.py`, side-by-side 2D contours) and T19 (`templates/t19_dual_slice_3d.py`, 3D intersecting slices) plus `references/landscapes.md` and `figkit.landscape` (`loss_scale`, `check_slices`, `contour_map`, `camera`, `dual_slices`).",
+        "Call `style.apply('white', style='modern')` so `landscape.loss_scale(xy, yz)` automatically uses monotonic Brewing `landscape_stops` (no flat-white collapse) and verifies the seam via `dual_slices(..., atol=...)`.",
+        "Show direct `.npz` injection via `python -m figkit render t19 --data my_slices.npz --style modern --theme white --audit` (or `figkit.render_template('t19', data='my_slices.npz', style='modern', theme='white', audit=True)`) and rely on `style.save()` 3D rotated-label bbox protection."
+      ],
+      "must_avoid": ["rainbow/jet colormaps or shade=True lighting distorting quantitative loss values", "skipping check_slices seam validation", "building separate color scales for floor and wall slices"]
+    },
+    {
+      "id": "rf-16-layer-diagnostics-symlog-t60",
+      "category": "layer-diagnostics-symlog",
+      "prompt": "Plot a 2x2 shared-depth transformer diagnostic figure from our 8-block CSV (subspace overlap, fitting residual, cross-task curvature, and a multi-order symlog suboptimality gap from 0 to 1000) in both classic/warm and modern/white.",
+      "expected_behavior": [
+        "Route directly to T60 (`templates/t60_layer_diagnostics.py`) and `figkit.charts.symlog_gap_panel()`, supporting arbitrary block counts n >= 2 via CSV (`load_csv_columns`), JSON, NPZ, or partial dict (`python -m figkit render t60 --data my_blocks.csv --style modern --theme white --audit`).",
+        "Ensure panel (d) distinguishes `per-task scalars` (`style.GOLD` / `style.GOLD_DEEP`) from `$X_A$` (`style.RED` / `style.ORANGE_DEEP`) in `modern` style rather than letting both collapse to `#B64C20`.",
+        "Pass strict standard dual-engine QA (`min_pt=6.3 pt`, 0 overlaps, 0 clipping, 0 Type 3 fonts, 0 rasters, 0 WCAG AA violations) across both `classic/warm` and `modern/white`."
+      ],
+      "must_avoid": ["hardcoding 12 transformer blocks when the user's CSV has 8 blocks", "using identical terracotta color for two distinct curves in modern style", "referencing removed standalone case-study paths instead of unified T60"]
+    }
+  ]
+}
