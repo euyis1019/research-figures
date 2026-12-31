@@ -21,7 +21,7 @@ tail = np.array([[0.61, 0.25, -0.32], [0.85, 0.38, -0.53], [0.90, 0.51, -0.24],
 path = np.vstack(([[0, 0, 0], [0.22, 0.04, 0.03], [0.42, 0.10, -0.06],
                    [0.51, 0.13, -0.10], [0.56, 0.18, -0.13]], tail))
 t = np.linspace(0, 1, 31)
-decay = np.column_stack((1.16 * t, -0.08 * np.sin(np.pi*t), 0*t))
+decay = np.column_stack((1.16 * t, -0.08 * np.sin(np.pi * t), 0 * t))
 origin, end, mean, target = path[0], path[-1], tail.mean(axis=0), decay[-1]
 np.testing.assert_allclose(mean, [cut, 0.60, 0], atol=1e-12)
 np.testing.assert_allclose(xy[16, 68], loss(*target), atol=1e-12)
