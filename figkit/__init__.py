@@ -1,9 +1,29 @@
 """research-figures figkit package (v0.8)."""
-from . import landscape, qa, style
+from . import io, landscape, qa, registry, style
 
 __version__ = "0.8.0"
+from .io import (
+    adapt_template_data,
+    format_schema,
+    json_ready,
+    load_csv_columns,
+    load_csv_groups,
+    load_csv_matrix,
+    load_data,
+    merge_data,
+    save_data,
+    validate_data,
+)
 from .landscape import camera, check_slices, contour_map, dual_slices, loss_scale
 from .qa import VENUE_W, check_wcag_texts, mpl_text_overlaps, pdf_audit, render_print_sim, wcag_contrast_ratio
+from .registry import (
+    dump_template_data,
+    get_template,
+    list_templates,
+    render_template,
+    template_default_data,
+    template_schema,
+)
 from .style import (
     STYLE,
     STYLES,
@@ -25,7 +45,9 @@ __all__ = [
     "__version__",
     "qa",
     "style",
+    "io",
     "landscape",
+    "registry",
     "STYLES",
     "STYLE",
     "THEMES",
@@ -46,6 +68,22 @@ __all__ = [
     "bottom_legend",
     "add_ref_band",
     "group_brackets",
+    "json_ready",
+    "load_csv_columns",
+    "load_csv_groups",
+    "load_csv_matrix",
+    "load_data",
+    "save_data",
+    "merge_data",
+    "validate_data",
+    "adapt_template_data",
+    "format_schema",
+    "list_templates",
+    "get_template",
+    "template_schema",
+    "template_default_data",
+    "dump_template_data",
+    "render_template",
     "loss_scale",
     "check_slices",
     "contour_map",
