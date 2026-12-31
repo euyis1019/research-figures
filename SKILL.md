@@ -18,6 +18,7 @@ description: Publication-quality matplotlib figures for ML papers and technical 
 | `templates/t0_skeleton.py` | `make_figs.py` 骨架 |
 | `templates/t1…t22_*.py` | 22 个可运行模板。T18–T20 共用 `templates/_landscape_demo.py` 的合成坐标与网格 |
 | [references/landscapes.md](references/landscapes.md) | 损失地形选图、实测网格接入、3D 视角与遮挡、投影标注及导出检查 |
+| [cases/if-merge/](cases/if-merge/) | IF-Merge 论文图 2 实例。用同一组 transformer 层串联四个理论问题，含原图、逐块统计和可单独导出子图的脚本 |
 | `templates/make_gallery.py` | 跑全部模板并拼出 gallery |
 | `references/diagrams.md` | 框图（架构、流程）的做法：matplotlib / TikZ / Mermaid / Gemini 提示词 |
 

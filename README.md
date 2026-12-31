@@ -1,8 +1,8 @@
 # research-figures
 
-A Matplotlib skill for ML papers and technical blogs. **22 runnable templates** share tinted panels, a white grid, Computer Modern type, red and blue markers, and aligned axes. Each script uses synthetic data and exports a 300 dpi PNG and a PDF.
+A Matplotlib skill for ML papers and technical blogs. **22 runnable templates** share tinted panels, a white grid, Computer Modern type, red and blue markers, and aligned axes. Each template uses synthetic data and exports a 300 dpi PNG and a PDF.
 
-[Browse the gallery](templates/figs/gallery.png) · [Choose a template](SKILL.md) · [Draw a loss landscape](references/landscapes.md)
+[Browse the gallery](templates/figs/gallery.png) · [Choose a template](SKILL.md) · [Draw a loss landscape](references/landscapes.md) · [IF-Merge case study](cases/if-merge/)
 
 ## Loss landscapes
 
@@ -15,6 +15,12 @@ Which quantity belongs on the vertical axis? In the dual slice, all three axes a
 For a conceptual explanation, [T21](templates/t21_valley_schematic.py) uses two cross-sections and an oblique view of a curved valley.
 
 ![Symmetric bowl, asymmetric valley and curved valley schematic](templates/figs/t21_valley_schematic.png)
+
+## Paper case study · IF-Merge
+
+Why can a good activation fit still leave a gap in prediction space? [Figure 2 of IF-Merge](https://arxiv.org/pdf/2612.32898v1#page=4) follows the same twelve transformer blocks across four panels. The [case study](cases/if-merge/) includes the original PDF, the measured block summaries and a script to redraw the figure or export individual panels.
+
+<a href="cases/if-merge/"><img src="cases/if-merge/figure2.png" width="500" alt="IF-Merge Figure 2. Task input overlap, fitting residual, curvature differences and suboptimality by transformer block."></a>
 
 ## Comparing runs
 
