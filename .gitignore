@@ -1,4 +1,6 @@
 __pycache__/
 *.pyc
+*.egg-info/
 .DS_Store
-templates/figs/*.pdf
+templates/figs/**/*.pdf
+templates/build/

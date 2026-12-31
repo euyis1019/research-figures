@@ -1,8 +1,10 @@
-"""Loss grids in row-major order. Pass xy[y, x] and yz[z, y] in one metric."""
+"""Loss grids in row-major order. Pass xy[y, x] and yz[z, y] in one metric (v0.8)."""
+from __future__ import annotations
+
 import numpy as np
 from matplotlib.cm import ScalarMappable
-from matplotlib.ticker import MaxNLocator
 from matplotlib.colors import BoundaryNorm, LinearSegmentedColormap
+from matplotlib.ticker import MaxNLocator
 
 if __package__:
     from . import style
@@ -10,7 +12,7 @@ else:
     import style
 
 
-def loss_scale(*fields, bands=12):
+def loss_scale(*fields, bands: int = 12):
     """One light-to-dark scale for every view. Use after style.apply()."""
     if not fields or not 2 <= bands <= 256:
         raise ValueError("Choose 2 to 256 bands for one or more grids")
@@ -24,8 +26,11 @@ def loss_scale(*fields, bands=12):
     step = np.ceil((hi - start) / (bands * unit)) * unit
     edges = start + step * np.arange(bands + 1)
     theme = style.THEME
-    cmap = LinearSegmentedColormap.from_list("loss", [
-        theme["legend_face"], theme["face"], theme["dark"], style.GRAY])
+    stops = theme.get(
+        "landscape_stops",
+        [theme["legend_face"], theme["face"], theme["dark"], style.GRAY],
+    )
+    cmap = LinearSegmentedColormap.from_list("loss", list(stops))
     return ScalarMappable(norm=BoundaryNorm(edges, cmap.N, clip=True), cmap=cmap)
 
 
@@ -36,8 +41,12 @@ def check_slices(x, y, z, xy, yz, cut, *, atol):
     Check at least one independent anchor as well, especially on square grids.
     """
     for name, axis in zip("xyz", (x, y, z)):
-        if (np.ndim(axis) != 1 or len(axis) < 2 or not np.isfinite(axis).all()
-                or not np.all(np.diff(axis) > 0)):
+        if (
+            np.ndim(axis) != 1
+            or len(axis) < 2
+            or not np.isfinite(axis).all()
+            or not np.all(np.diff(axis) > 0)
+        ):
             raise ValueError(f"{name} must be finite and strictly increasing")
     if np.shape(xy) != (len(y), len(x)) or np.shape(yz) != (len(z), len(y)):
         raise ValueError("Expected floor [ny, nx] and wall [nz, ny]")
@@ -58,13 +67,15 @@ def contour_map(ax, x, y, values, scale):
     style.no_grid(ax)
     edges = scale.norm.boundaries
     ax.contourf(x, y, values, levels=edges, cmap=scale.cmap, norm=scale.norm)
-    ax.contour(x, y, values, levels=edges[2:-1:2], colors=style.INK2,
-               linewidths=0.55, alpha=0.58)
+    ax.contour(
+        x, y, values, levels=edges[2:-1:2], colors=style.INK2,
+        linewidths=0.55, alpha=0.58,
+    )
     ax.set_aspect("equal", adjustable="box")
     ax.set(xlim=(x[0], x[-1]), ylim=(y[0], y[-1]))
 
 
-def camera(ax, *, elev=29, azim=-138):
+def camera(ax, *, elev: float = 29, azim: float = -138):
     """Muted panes and an orthographic camera for static, comparable views."""
     ax.set_proj_type("ortho")
     ax.view_init(elev=elev, azim=azim)
@@ -85,7 +96,7 @@ def _split(axis, rows, at):
         column = [np.interp(at, axis, row) for row in rows]
         axis = np.insert(axis, i, at)
         rows = np.insert(rows, i, column, axis=1)
-    return (axis[:i+1], rows[:, :i+1]), (axis[i:], rows[:, i:])
+    return (axis[:i + 1], rows[:, :i + 1]), (axis[i:], rows[:, i:])
 
 
 def dual_slices(ax, x, y, z, xy, yz, cut, scale, *, atol):
@@ -110,15 +121,19 @@ def dual_slices(ax, x, y, z, xy, yz, cut, scale, *, atol):
         # mplot3d puts the scalar field in the slot of the fixed coordinate.
         args = (grid, v, u) if wall else (u, v, grid)
         plane_args = dict(zdir="x", offset=cut) if wall else dict(zdir="z", offset=0)
-        ax.contourf(*args, **plane_args, levels=edges, cmap=scale.cmap,
-                    norm=scale.norm, zorder=layer)
-        ax.contour(*args, **plane_args, levels=edges[2:-1:2], colors=style.INK2,
-                   linewidths=0.5, alpha=0.58, zorder=layer + 0.2)
+        ax.contourf(
+            *args, **plane_args, levels=edges, cmap=scale.cmap,
+            norm=scale.norm, zorder=layer,
+        )
+        ax.contour(
+            *args, **plane_args, levels=edges[2:-1:2], colors=style.INK2,
+            linewidths=0.5, alpha=0.58, zorder=layer + 0.2,
+        )
         # Draw the outer edges in the same depth order as their own half-plane.
         lo, hi = coord[0], coord[-1]
         a = [lo, hi, hi, lo, lo]
         b = [y[0], y[0], y[-1], y[-1], y[0]]
-        frame = ([cut]*5, b, a) if wall else (a, b, [0]*5)
+        frame = ([cut] * 5, b, a) if wall else (a, b, [0] * 5)
         ax.plot(*frame, color=style.INK, lw=0.75, zorder=layer + 0.4)
 
     # Two intersecting polygons cannot be sorted by a single depth per plane.
@@ -130,3 +145,12 @@ def dual_slices(ax, x, y, z, xy, yz, cut, scale, *, atol):
     ax.plot(*seam, color="white", lw=2.2, zorder=9)
     ax.plot(*seam, color=style.INK2, lw=0.95, ls=style.DASH_S, zorder=10)
     return err
+
+
+__all__ = [
+    "loss_scale",
+    "check_slices",
+    "contour_map",
+    "camera",
+    "dual_slices",
+]
