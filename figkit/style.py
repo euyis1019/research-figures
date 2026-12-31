@@ -92,8 +92,15 @@ def no_grid(ax):
 
 def save(fig, name, outdir="figs"):
     os.makedirs(outdir, exist_ok=True)
-    fig.savefig(os.path.join(outdir, f"{name}.png"))
-    fig.savefig(os.path.join(outdir, f"{name}.pdf"))
+    # Some mplot3d versions omit rotated labels from the tight bounding box.
+    labels = [axis.label for ax in fig.axes if ax.name == "3d"
+              for axis in (ax.xaxis, ax.yaxis, ax.zaxis) if axis.get_label_text()]
+    opts = {}
+    if labels:
+        opts = dict(bbox_extra_artists=fig.get_default_bbox_extra_artists() + labels,
+                    pad_inches=0.12)
+    for ext in ("png", "pdf"):
+        fig.savefig(os.path.join(outdir, f"{name}.{ext}"), **opts)
 
 
 def check_row(fig, axes, tol_pt=1.0):
